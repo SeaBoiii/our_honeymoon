@@ -17,16 +17,31 @@ for name, source in [('suv','touring-suv'),('merino','merino')]:
 
 dem = json.loads((root/'map3d/blender/data/dem_grid.json').read_text(encoding='utf8'))
 grid = np.array(dem['elev'], dtype=float).reshape(dem['nlat'], dem['nlon'])
-# One patch of the Southern Alps, oriented north-up. Isolines at 120 m.
-row = round((-43.7-dem['lat0'])/dem['dlat'])
-col = round((170.1-dem['lon0'])/dem['dlon'])
-patch = np.nan_to_num(grid[row-12:row+13, col-19:col+20])[::-1]
-height = Image.fromarray(patch.astype('float32')).resize((850,540), Image.Resampling.BICUBIC)
-bands = np.floor(np.asarray(height)/120)
-edges = (bands != np.roll(bands,1,0)) | (bands != np.roll(bands,1,1))
-edges[0,:]=False
-edges[:,0]=False
-alpha = Image.fromarray(edges.astype('uint8')*68).filter(ImageFilter.GaussianBlur(.35))
-ink = Image.new('RGBA',height.size,(58,100,87))
-ink.putalpha(alpha)
-ink.save(art/'contours.png', optimize=True)
+# One wide patch of the Southern Alps, north-up, so the texture never has to repeat.
+row = round((-43.75-dem['lat0'])/dem['dlat'])
+col = round((170.0-dem['lon0'])/dem['dlon'])
+patch = grid[row-17:row+18, col-27:col+28][::-1]
+# Unsampled sea cells relax towards their neighbours; hard zeros drew boxy contours.
+sea = np.isnan(patch)
+patch = np.where(sea, np.nanmin(patch), patch)
+for _ in range(600):
+    pad = np.pad(patch, 1, mode='edge')
+    mean = (pad[:-2,1:-1]+pad[2:,1:-1]+pad[1:-1,:-2]+pad[1:-1,2:])/4
+    patch = np.where(sea, mean, patch)
+size = (1400, 891)
+height = Image.fromarray(patch.astype('float32')).resize(size, Image.Resampling.BICUBIC)
+h = np.asarray(height, dtype=float)
+for axis in (0, 1, 0, 1):  # round off the resampling grid
+    k = np.hanning(27); k /= k.sum()
+    h = np.apply_along_axis(lambda v: np.convolve(np.pad(v, 13, mode='edge'), k, 'valid'), axis, h)
+gy, gx = np.gradient(h)
+slope = np.hypot(gx, gy)+1e-6
+def lines(step, width):
+    offset = np.abs((h/step+.5) % 1-.5)*step/slope  # pixels to the nearest contour
+    return np.clip(width-offset, 0, 1)*np.clip(step/slope/7, 0, 1)
+alpha = np.maximum(lines(95, 1.05)*70, lines(475, 1.55)*105)
+ink = np.zeros((*h.shape, 4), 'uint8')
+ink[..., :3] = (58, 100, 87)
+ink[..., 3] = alpha
+ink[..., 3] = np.round(alpha/15)*15  # few levels keep the lossless file small
+Image.fromarray(ink).save(art/'contours.webp', lossless=True, method=4)

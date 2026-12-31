@@ -27,13 +27,13 @@ async function checkLayout(page, width) {
   assert.equal(layout.days, 15);
   assert.equal(layout.choices, layout.days);
   const scenes = page.locator(".chapter-head img");
-  assert.equal(await scenes.count(), 5);
+  assert.equal(await scenes.count(), layout.days);
   for (const image of await scenes.all()) {
     await image.scrollIntoViewIfNeeded();
     await page.waitForFunction(
       (src) =>
         Array.from(document.images).some(
-          (img) => img.getAttribute("src") === src && img.naturalWidth === 900,
+          (img) => img.getAttribute("src") === src && img.naturalWidth >= 900,
         ),
       await image.getAttribute("src"),
     );
@@ -114,7 +114,7 @@ async function checkReturn(page, edition, day, query = "") {
     const page = await browser.newPage({ reducedMotion: "reduce" });
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
-    for (const width of [320, 390, 768, 1440]) await checkLayout(page, width);
+    for (const width of [320, 375, 390, 768, 1440]) await checkLayout(page, width);
     await page.setViewportSize({ width: 390, height: 844 });
     for (const edition of ["3d", "claude-cut"]) {
       await checkReturn(page, edition, 6);
