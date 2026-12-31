@@ -142,7 +142,7 @@ body.rolling #rec i{opacity:1;animation:blink 1.2s steps(2) infinite}
     <h2 id="ctitle">Singapore → Christchurch</h2>
     <p class="more" id="ctext">SQ297 leaves Changi T3 at 19:50 and lands in Christchurch at 09:30 the next morning.</p>
     <div id="route-inset" hidden><span></span><canvas width="400" height="100" aria-hidden="true"></canvas></div>
-    <p class="food" id="cfood">Halal: pre-order the Muslim meal (MOML) on both flights.</p>
+    <p class="food" id="cfood">Food: pre-order the Muslim meal (MOML) on both flights.</p>
     <p class="food" id="cstay">Tonight: on the plane (SQ297)</p>
   </section>
 
@@ -199,19 +199,19 @@ const rev=a=>a.slice().reverse();
 // ---------- trip data ----------
 const DAYS=[
  {d:'24 Aug',w:'Tue',t:'Singapore → Christchurch',x:'SQ297 leaves Changi T3 at 19:50 and lands in Christchurch at 09:30 the next morning.',f:'Pre-order the Muslim meal (MOML) on both flights.'},
- {d:'25 Aug',w:'Wed',t:'Arrive Christchurch',x:'Collect the car and chains, rest, Al Noor Mosque and the Botanic Gardens.',f:'FIANZ: Chicking Bush Inn, Riccarton Rd. Groceries: PAK\'nSAVE Riccarton and Maihan Halal Meat.'},
- {d:'26 Aug',w:'Thu',t:'Lake Tekapo',x:'Canterbury Plains, Geraldine, Fairlie. Tekapo Springs, then stargazing on Mt John.',f:'Cook tonight. Four Square Tekapo for top-ups.'},
- {d:'27 Aug',w:'Fri',t:'Aoraki/Mt Cook',x:'Groceries in Twizel, Lake Pukaki\'s blue water, then the Hooker Valley Track.',f:'Cook. No shop in Mt Cook village, so buy in Twizel.'},
- {d:'28 Aug',w:'Sat',t:'Wānaka',x:'Over Lindis Pass in daylight. Sunset at That Wānaka Tree.',f:'New World Three Parks. Ask at Bombay Palace.'},
- {d:'29 Aug',w:'Sun',t:'Te Anau',x:'Via Cromwell and a big shop in Frankton. Boat to the glowworm caves.',f:'Cook. Buy halal meat in Frankton.'},
- {d:'30 Aug',w:'Mon',t:'Milford Sound',x:'Coach through the Homer Tunnel, cruise to the Tasman Sea and back.',f:'Pack a halal lunch and snacks.'},
- {d:'31 Aug',w:'Tue',t:'Queenstown',x:'Slow morning on Lake Te Anau, then the drive to Queenstown.',f:'Ask: Erik\'s Fish & Chips, The Taj, Bombay Palace.'},
- {d:'1 Sep',w:'Wed',t:'Snow day + Onsen',x:'Ski lesson at Coronet Peak. Sunset cedar hot tub over the Shotover. New moon tonight.',f:'Ask: Pedro\'s House of Lamb for takeaway.'},
- {d:'2 Sep',w:'Thu',t:'Glenorchy',x:'Lake road to Glenorchy and the lagoon boardwalk. Stock up for the West Coast.',f:'PAK\'nSAVE or New World Frankton.'},
- {d:'3 Sep',w:'Fri',t:'Haast Pass',x:'Lakes Wānaka and Hāwea, the Blue Pools, Haast Pass, then up the wild coast to Franz Josef.',f:'Cook. Four Square Franz Josef.'},
- {d:'4 Sep',w:'Sat',t:'Glacier heli-hike',x:'First flight of the morning onto the Franz Josef ice.',f:'Cook.'},
- {d:'5 Sep',w:'Sun',t:'Arthur\'s Pass',x:'Hokitika, then over the Alps back to Christchurch before dark.',f:'FIANZ: Chicking Colombo. Ask: AFG, Lincoln Rd.'},
- {d:'6 Sep',w:'Mon',t:'Akaroa',x:'Harbour cruise to look for Hector\'s dolphins. Farewell dinner.',f:'A favourite Christchurch halal place.'},
+ {d:'25 Aug',w:'Wed',t:'Arrive Christchurch',x:'Collect the car and chains, lunch at Riverside Market, Al Noor Mosque and the Botanic Gardens.',f:'Indo Tempeh for lunch, Chicking Bush Inn (certified) for dinner. Buy meat at Salal\'s.'},
+ {d:'26 Aug',w:'Thu',t:'Lake Tekapo',x:'Canterbury Plains, Geraldine, Fairlie. Tekapo Springs, then stargazing on Mt John.',f:'Steak from Salal\'s, cooked in the suite.'},
+ {d:'27 Aug',w:'Fri',t:'Aoraki/Mt Cook',x:'Groceries in Twizel, Lake Pukaki\'s blue water, then the Hooker Valley Track and its new swing bridge.',f:'Salmon from Lake Pukaki with sambal and rice. No food shop in Mt Cook village.'},
+ {d:'28 Aug',w:'Sat',t:'Wānaka',x:'Over Lindis Pass around midday. Sunset at That Wānaka Tree.',f:'Ashraf\'s says it\'s halal. Go early, or cook a curry.'},
+ {d:'29 Aug',w:'Sun',t:'Te Anau',x:'Lunch and a big shop in Frankton. Evening boat to the glowworm caves.',f:'The Komunal Cafe in Frankton, with rendang to take away.'},
+ {d:'30 Aug',w:'Mon',t:'Milford Sound',x:'Coach through the Homer Tunnel, cruise to the Tasman Sea and back.',f:'Pack a lunchbox. Prawn noodle soup for dinner.'},
+ {d:'31 Aug',w:'Tue',t:'Queenstown',x:'Slow morning on Lake Te Anau, then the drive to Queenstown.',f:'Taco\'s Land birria tacos by the lake.'},
+ {d:'1 Sep',w:'Wed',t:'Snow day + Onsen',x:'Ski lesson at Coronet Peak. Sunset cedar hot tub over the Shotover. New moon tonight.',f:'Pedro\'s lamb to take away, before 7:45 pm.'},
+ {d:'2 Sep',w:'Thu',t:'Glenorchy',x:'Lake road to Glenorchy and the lagoon boardwalk. Stock up for the West Coast.',f:'Erik\'s fish and chips. Stock up in Frankton for the West Coast.'},
+ {d:'3 Sep',w:'Fri',t:'Haast Pass',x:'Lakes Wānaka and Hāwea, the Blue Pools, Haast Pass, then up the wild coast to Franz Josef.',f:'Ready-made rendang and rice. Four Square Franz Josef for basics.'},
+ {d:'4 Sep',w:'Sat',t:'Glacier heli-hike',x:'First flight of the morning onto the Franz Josef ice.',f:'Chicken or tuna pasta at the tree house.'},
+ {d:'5 Sep',w:'Sun',t:'Arthur\'s Pass',x:'Hokitika Gorge, then over the Alps back to Christchurch before dark.',f:'Chicking Colombo (certified), open late.'},
+ {d:'6 Sep',w:'Mon',t:'Akaroa',x:'Harbour cruise to look for Hector\'s dolphins, then the airport hotel.',f:'Dubba Dubba, or Turkish kebabs at Spitfire Square.'},
  {d:'7 Sep',w:'Tue',t:'Fly home',x:'At the airport by 07:50 for SQ298 at 10:50, landing in Singapore at 17:40.',f:'The CHC prayer room is landside, by domestic baggage claim.'}
 ];
 const NIGHTS=['On the plane (SQ297)','Argyle on the Park, Riccarton','Peppers Bluewater Lake View Suite, Tekapo','Aoraki Court Executive Spa Studio',
@@ -244,7 +244,7 @@ const LEGS=[
  [6,'boat','b:milford:round','Mitre Peak, waterfalls, all the way out to the Tasman Sea.','11:30'],
  [6,'coach','r:milford-teanau','Long ride back. A packed halal lunch never tasted so good.','14:00'],
  [7,'car','r:teanau-qt','Te Anau to Queenstown along Lake Wakatipu.','10:30'],
- [7,'stay',QT,'Lakefront walk and halal fish and chips at Erik\'s.','18:30',3,.4],
+ [7,'stay',QT,'Lakefront walk, then birria tacos by the water.','18:30',3,.4],
  [8,'car','r:qt-coronet','Up to Coronet Peak for our first ski lesson.','08:30'],
  [8,'stay',[-44.926,168.736],'Fall over, get up, fall over again. Best day.','10:00',3],
  [8,'car','r:coronet-onsen','Down the mountain to Arthurs Point.','16:30'],
@@ -501,7 +501,7 @@ function overview(){
 }
 function chapter(k,title,sub){$('chK').textContent=k;$('chT').textContent=title;$('chS').textContent=sub;$('chapter').classList.add('show');chapterTimer=2.8;}
 function showDay(d){if(d===curDay)return;linkOtherTour(d);curDay=d;const D=DAYS[d];
-  $('ctitle').textContent=(d?'Day '+d+' · ':'')+D.t;$('ctext').textContent=D.x;$('cfood').textContent='Halal: '+D.f;$('cstay').textContent='Tonight: '+NIGHTS[d];$('clock').textContent=D.w+' '+D.d;
+  $('ctitle').textContent=(d?'Day '+d+' · ':'')+D.t;$('ctext').textContent=D.x;$('cfood').textContent='Food: '+D.f;$('cstay').textContent='Tonight: '+NIGHTS[d];$('clock').textContent=D.w+' '+D.d;
   daysEl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',String(+b.dataset.day===d)));
   const cur=daysEl.querySelector('[aria-current="true"]');if(cur)cur.scrollIntoView({block:'nearest'});
   if(fullDrive&&started&&playing)chapter(d?'Day '+d+' · '+D.w+' '+D.d:'Departure · '+D.w+' '+D.d,D.t,D.x.split('. ')[0].replace(/\.$/,''));

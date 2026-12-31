@@ -42,7 +42,7 @@ async function checkLayout(page, width) {
   assert.equal(layout.overflow, 0);
   assert.equal(layout.tablesFit, true);
   assert.deepEqual(layout.brokenAnchors, []);
-  await page.locator(".atlas-btn").click();
+  await page.locator(".cover .atlas-btn").click();
   const picker = page.locator("#day-picker");
   if (width <= 760) {
     await picker.selectOption("#trip-day-11");
@@ -60,9 +60,9 @@ async function checkLayout(page, width) {
       document.querySelector(".day-index a[aria-current]")?.hash ===
       "#trip-day-11",
   );
-  await page.locator("#trip-day-2 summary").click();
+  await page.locator("#trip-day-2 .stay summary").click();
   assert.ok(
-    await page.locator("#trip-day-2 details").evaluate((el) => el.open),
+    await page.locator("#trip-day-2 .stay details").evaluate((el) => el.open),
   );
   const check = page.locator("#c4");
   await check.check();
