@@ -27,13 +27,13 @@ async function checkLayout(page, width) {
   assert.equal(layout.days, 15);
   assert.equal(layout.choices, layout.days);
   const scenes = page.locator(".chapter-head img");
-  assert.equal(await scenes.count(), 5);
+  assert.equal(await scenes.count(), layout.days);
   for (const image of await scenes.all()) {
     await image.scrollIntoViewIfNeeded();
     await page.waitForFunction(
       (src) =>
         Array.from(document.images).some(
-          (img) => img.getAttribute("src") === src && img.naturalWidth === 900,
+          (img) => img.getAttribute("src") === src && img.naturalWidth >= 900,
         ),
       await image.getAttribute("src"),
     );
@@ -42,7 +42,7 @@ async function checkLayout(page, width) {
   assert.equal(layout.overflow, 0);
   assert.equal(layout.tablesFit, true);
   assert.deepEqual(layout.brokenAnchors, []);
-  await page.locator(".atlas-btn").click();
+  await page.locator(".cover .atlas-btn").click();
   const picker = page.locator("#day-picker");
   if (width <= 760) {
     await picker.selectOption("#trip-day-11");
@@ -60,9 +60,9 @@ async function checkLayout(page, width) {
       document.querySelector(".day-index a[aria-current]")?.hash ===
       "#trip-day-11",
   );
-  await page.locator("#trip-day-2 summary").click();
+  await page.locator("#trip-day-2 .stay summary").click();
   assert.ok(
-    await page.locator("#trip-day-2 details").evaluate((el) => el.open),
+    await page.locator("#trip-day-2 .stay details").evaluate((el) => el.open),
   );
   const check = page.locator("#c4");
   await check.check();
@@ -114,7 +114,7 @@ async function checkReturn(page, edition, day, query = "") {
     const page = await browser.newPage({ reducedMotion: "reduce" });
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
-    for (const width of [320, 390, 768, 1440]) await checkLayout(page, width);
+    for (const width of [320, 375, 390, 768, 1440]) await checkLayout(page, width);
     await page.setViewportSize({ width: 390, height: 844 });
     for (const edition of ["3d", "claude-cut"]) {
       await checkReturn(page, edition, 6);

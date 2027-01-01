@@ -2,6 +2,7 @@
 (() => {
   const index = document.querySelector(".day-index");
   const picker = document.querySelector("#day-picker");
+  const bar = document.querySelector(".mast");
   const links = Array.from(index.querySelectorAll("ol a"));
   const chapters = links.map((link) =>
     document.getElementById(link.hash.slice(1)),
@@ -20,10 +21,26 @@
     chapter.focus({ preventScroll: true });
   });
 
+  // Count down to departure, then point at today's chapter during the trip.
+  const countdown = document.querySelector("#countdown");
+  const today = new Date(Date.now() + 8 * 36e5).toISOString().slice(0, 10);
+  const daysUntil = (date) => Math.round((Date.parse(date) - Date.parse(today)) / 864e5);
+  const dates = links.map((link) => link.querySelector("time").dateTime);
+  const wait = daysUntil(dates[0]);
+  if (wait > 0) {
+    countdown.textContent = wait + (wait === 1 ? " day to go" : " days to go");
+    countdown.hidden = false;
+  } else if (dates.includes(today)) {
+    const link = links[dates.indexOf(today)];
+    countdown.textContent = "Today: " + link.querySelector("span").textContent + " →";
+    countdown.href = link.hash;
+    countdown.hidden = false;
+  }
+
   let active = -1;
   function markDay() {
     const sticky = getComputedStyle(picker).display !== "none";
-    const guide = sticky ? index.offsetHeight + 20 : 40;
+    const guide = sticky ? index.offsetHeight + 20 : bar.offsetHeight + 40;
     let current = 0;
     for (let i = 1; i < chapters.length; i++) {
       if (chapters[i].getBoundingClientRect().top > guide) break;

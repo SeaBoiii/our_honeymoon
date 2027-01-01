@@ -62,7 +62,7 @@ function buildItinerary(full,landmarks,project,terrain,water,requested){
   extra('cromwell',5,'Cromwell',[-45.037,169.201],'Follow the route via Cromwell on the way to Te Anau.','',0,1.1);
   extra('frankton',5,'Frankton',[-45.012,168.743],'Stock up in Frankton for Fiordland and the Milford picnic.','',0,.67);
   clip('te-anau-crossing',5,'boat','Crossing Lake Te Anau',4,.35,.48,'te-anau');
-  visit('glowworm-caves',5,'Te Anau Glowworm Caves','glowworm_cave','Leave the daylight at the cave entrance for the silent glowworm grotto.','17:15',.35);
+  visit('glowworm-caves',5,'Te Anau Glowworm Caves','glowworm_cave','Leave the daylight at the cave entrance for the silent glowworm grotto.','18:15',.35);
   clip('eglinton-valley',6,'coach','Eglinton Valley',3,.26,.30,'teanau-milford');
   visit('milford-lookout',6,'Milford Sound / Piopiotahi',[-44.641,167.891],'From the head of the fiord, look across the water towards Mitre Peak.','',0,2.7);
   clip('milford-cruise',6,'boat','Milford Sound cruise',5,.06,.14,'milford');

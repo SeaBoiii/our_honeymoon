@@ -1,0 +1,244 @@
+/* The halal food guide. Colours and type come from atlas/journal.css. */
+.food-cover .cover-inner {
+  grid-template-columns: 1fr 0.95fr;
+  padding-block: 30px 18px;
+}
+.food-cover h1 {
+  font-size: clamp(3rem, 5.6vw, 5.1rem);
+  margin: 14px 0 16px;
+}
+.food-cover .cover-copy p {
+  max-width: 44ch;
+}
+.food-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 9px #2e554924);
+}
+.levels {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px 24px;
+  list-style: none;
+  padding: 0;
+}
+.levels li {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.levels .tag {
+  display: table;
+  margin: 0 0 6px;
+  font-size: 0.76rem;
+}
+.food main h2 {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+}
+.food .section-copy {
+  max-width: 68ch;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+/* Dinner, night by night */
+.dinners {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(24px, 4vw, 56px);
+}
+.dinners li {
+  display: grid;
+  grid-template-columns: 4.4rem minmax(0, 1fr);
+  gap: 4px 14px;
+  align-items: baseline;
+  border-bottom: 1px solid var(--line);
+  padding-block: 13px;
+}
+.dinners time {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.dinners h3 {
+  font-size: 1.22rem;
+}
+.dinners p {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.dinners a {
+  color: inherit;
+  text-decoration: none;
+}
+.dinners a:hover {
+  text-decoration: underline;
+}
+
+/* Places */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 6px;
+}
+.filters button {
+  min-height: 44px;
+  padding: 6px 16px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--ink);
+  font: 620 0.88rem var(--body);
+  cursor: pointer;
+}
+.filters button:hover {
+  background: var(--wash);
+}
+.filters button[aria-pressed="true"] {
+  background: var(--button);
+  border-color: var(--button);
+  color: var(--button-ink);
+}
+.town {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.24fr) minmax(0, 1fr);
+  gap: 10px clamp(20px, 3vw, 44px);
+  padding-block: 26px;
+  border-bottom: 1px solid var(--line);
+}
+.town > header {
+  align-self: start;
+  position: sticky;
+  top: 86px;
+}
+.town > header h3 {
+  font-size: 1.75rem;
+}
+.town > header p {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-top: 5px;
+}
+.places {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.place {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px 17px 6px;
+}
+.filters[hidden],
+.place[hidden],
+.town[hidden] {
+  display: none;
+}
+.place h4 {
+  font-size: 1.28rem;
+  margin: 7px 0 5px;
+}
+.place > p {
+  font-size: 0.9rem;
+}
+.place .fine {
+  color: var(--muted);
+  font-size: 0.82rem;
+  margin-top: 6px;
+}
+.place footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+.place footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.84rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.place footer a:hover {
+  text-decoration: underline;
+}
+
+/* Cooking and packing */
+.recipes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.recipes .panel h4 {
+  margin-bottom: 4px;
+}
+.recipes .panel p {
+  font-size: 0.89rem;
+}
+.recipes .buy {
+  color: var(--muted);
+}
+.sources {
+  columns: 2;
+  column-gap: 40px;
+  font-size: 0.82rem;
+  padding-left: 1.1em;
+}
+.sources li {
+  break-inside: avoid;
+  margin-bottom: 5px;
+}
+
+@media (max-width: 960px) {
+  .levels,
+  .recipes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .town {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .town > header {
+    position: static;
+  }
+}
+@media (max-width: 760px) {
+  .food-cover .cover-inner {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 24px 6px;
+  }
+  .food-cover img {
+    width: min(100%, 420px);
+    margin: -6px auto 0;
+  }
+  .dinners,
+  .places {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sources {
+    columns: 1;
+  }
+}
+@media (max-width: 520px) {
+  .recipes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .filters {
+    gap: 6px;
+  }
+  .filters button {
+    padding-inline: 13px;
+  }
+  .dinners li {
+    grid-template-columns: 3.4rem minmax(0, 1fr);
+  }
+}
