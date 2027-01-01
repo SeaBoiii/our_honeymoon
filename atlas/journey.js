@@ -52,7 +52,7 @@ function routeInset(panel){
       previous=leg;
       const names=leg.key.split('-');
       const destination=leg.travel.boat?(leg.key==='te-anau'?(leg.cap.startsWith('Back')?'Te Anau wharf':'Glowworm caves'):leg.key==='milford'?'Milford Sound cruise':'Akaroa Harbour cruise'):stopNames[names[1]];
-      caption.textContent=(leg.travel.boat?'Cruising to ':'Driving to ')+destination;
+      caption.textContent=(leg.travel.boat?'Cruising to ':leg.mode==='coach'?'By coach to ':'Driving to ')+destination;
       if(leg.travel.boat&&leg.key!=='te-anau')caption.textContent=destination;
       const tr=leg.travel,points=(tr.roadSamples||tr.points.map((p,i)=>i)).map(i=>tr.points[i]);
       let minX=Infinity,maxX=-Infinity,minZ=Infinity,maxZ=-Infinity;
