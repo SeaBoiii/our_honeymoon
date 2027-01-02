@@ -125,7 +125,7 @@ const SurfaceTravel=(()=>{
     if(points.length<2)return null;
     const length=dist[dist.length-1],n=points.length;
     const path={points,dist,length};
-    if(boat){points.forEach(p=>p.y=level+.0007);}
+    if(boat){points.forEach(p=>p.y=level+.00008);}
     else{
       path.ground=ground;
       path.roadSamples=roadSampleIndices(points);

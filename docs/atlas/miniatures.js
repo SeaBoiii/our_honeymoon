@@ -2,27 +2,27 @@
 const atlasPlaces = [
   {key:'fleet',asset:'fleet',day:1,title:'Vehicles to scale',location:'Transport',
    text:'The 4.82 m SUV shares a scale with the 12.6 m coach, 12.9 m helicopter, 24 m cruise boat and 64 m airliner. Lengths represent their vehicle classes.',color:'#e1e7db',angle:[.07,1.9,-1.1]},
-  {key:'observatory',asset:'observatory',day:2,title:'The observatory',location:'Mount John',text:'Shutter guides cross the segmented dome above its circular service walkway.',color:'#dfdfcd',angle:[-3.1,2.1,-4.4]},
-  {key:'willow',asset:'lone_tree',day:4,title:'The lakeside willow',location:'Wānaka',text:'Long leaf sprays hang from a bent trunk over a shallow shingle bed.',color:'#d0e6dc',angle:[-3.7,1.4,-3.8]},
-  {key:'onsen',asset:'hot_tub',day:8,title:'The cedar onsen',location:'Arthurs Point',text:'Cedar staves, metal hoops and a timber stair enclose the pool above the river.',color:'#e5dcca',angle:[-3.6,3.2,-4.3]},
-  {key:'mosque',asset:'mosque',day:1,title:'The prayer hall',location:'Christchurch',text:'A miniature prayer hall with arched glazing, a ribbed balcony around the minaret and a paved courtyard.',color:'#e4dfcd',angle:[-3.4,2.2,-4.2]},
-  {key:'city',asset:'city',day:1,title:'A city block',location:'Christchurch',text:'Shop awnings, painted crossings and roof vents mark the streets in this miniature city block.',color:'#d9dfd7',angle:[-3.4,3.1,-4.2]},
-  {key:'cave',asset:'glowworm_cave',day:5,title:'The glowworm caves',location:'Te Anau',text:'A small tender sits beneath a limestone arch, hanging stalactites and points of glowworm light.',color:'#acbfbc',angle:[-.9,1.5,4.5]},
-  {key:'skilift',asset:'ski_lift',day:8,title:'The chairlift',location:'Coronet Peak',text:'Ladders climb the lift towers to the sheave trains that guide the chair cables.',color:'#d9e7e7',angle:[-3.5,2.6,-3.7]},
-  {key:'ice',asset:'glacier_ice',day:11,title:'The glacier tongue',location:'Franz Josef',text:'Open crevasses separate layered blue séracs above a ridge of moraine stones.',color:'#d5e6e7',angle:[-3,2.8,-4]},
+  {key:'observatory',asset:'observatory',day:2,title:'The observatory',location:'Mount John',text:'Parted shutter doors reveal the optical telescope above its circular service walkway and steps.',color:'#dfdfcd',angle:[-2.8,1.9,4.4]},
+  {key:'willow',asset:'lone_tree',day:4,title:'The lakeside willow',location:'Wānaka',text:'Long leaf sprays hang from a leaning trunk over a shallow shingle shoal.',color:'#d0e6dc',angle:[3.2,1.5,4.0]},
+  {key:'onsen',asset:'hot_tub',day:8,title:'The cedar onsen',location:'Arthurs Point',text:'Beveled cedar staves, iron hoops, a garden lantern and a timber stair enclose the steaming tub above the river.',color:'#e5dcca',angle:[3.2,2.5,4.2]},
+  {key:'mosque',asset:'mosque',day:1,title:'The prayer hall',location:'Christchurch',text:'A miniature prayer hall with arched glazing on all facades, a crescent-crowned dome, a balustraded minaret and courtyard cypresses.',color:'#e4dfcd',angle:[-2.9,2.0,4.3]},
+  {key:'city',asset:'city',day:1,title:'A city block',location:'Christchurch',text:'A riverside market hall, shop awnings, painted crossings, street trees and warm lamps mark this miniature city block.',color:'#d9dfd7',angle:[3.4,2.8,4.0]},
+  {key:'cave',asset:'glowworm_cave',day:5,title:'The glowworm caves',location:'Te Anau',text:'A lantern-lit tender glides beneath a limestone arch, hanging stalactites and constellations of bioluminescent glowworms.',color:'#243a40',angle:[-.55,1.15,4.6]},
+  {key:'skilift',asset:'ski_lift',day:8,title:'The chairlift',location:'Coronet Peak',text:'Return bullwheels, braced towers and dual-side alpine chairs climb a sculpted snow ridge past the lift hut.',color:'#d9e7e7',angle:[3.6,2.2,3.8]},
+  {key:'ice',asset:'glacier_ice',day:11,title:'The glacier tongue',location:'Franz Josef',text:'Deep arcuate crevasses and leaning blue séracs cascade into a glacial ice cave framed by lateral moraine.',color:'#d5e6e7',angle:[-2.8,2.3,4.2]},
 
   {key:'suv', asset:'car', day:1, title:'Our touring SUV', location:'Christchurch',
-   text:'Orbit the silver SUV to see its split-spoke wheels, dark glass and roof rails.', color:'#d6ded8', angle:[-4.6,2,-5.5]},
+   text:'Orbit the silver SUV to see its twin-spoke alloy wheels, flush LED headlamps, panoramic glass and roof rails.', color:'#d6ded8', angle:[-4.4,1.7,-5.2]},
   {key:'merino', asset:'sheep', day:2, title:'A high-country merino', location:'Mackenzie Country',
-   text:'A closer look at the crimped fleece, curled horns and cloven hooves of a South Island ram.', color:'#e7e6cb', angle:[-3.8,1.9,-4.8]},
+   text:'A closer look at the crimped fleece, curled ridged horns and split cloven hooves of a South Island ram.', color:'#e7e6cb', angle:[-3.6,1.7,-4.4]},
   {key:'valley', asset:'hooker_valley', day:3, title:'Hooker Valley', location:'Aoraki / Mount Cook',
-   text:'A timber swing bridge crosses the glacial river beneath the snowline.', color:'#d4e4db', angle:[2.5,4.1,7.5]},
+   text:'A timber swing bridge crosses the braided glacial river beneath the snowline.', color:'#d4e4db', angle:[2.5,3.8,7.4]},
   {key:'chapel', asset:'church_stone', day:2, title:'The stone chapel', location:'Lake Tekapo',
-   text:'Schist walls, a small belfry and a standing-seam roof on the lakeshore.', color:'#d9e4d0', angle:[-3.7,2,-4]},
+   text:'Schist walls, a small belfry, standing-seam roof and an arched sanctuary window overlooking the lakeshore.', color:'#d9e4d0', angle:[-3.6,1.9,-4.2]},
   {key:'cruise', asset:'boat', day:6, title:'Into the fiord', location:'Milford Sound',
-   text:'Follow the cruise from the wharf, past Mitre Peak and out towards the Tasman Sea.', color:'#cfe5e8', angle:[3.7,2.5,-4.4]},
+   text:'Follow the two-deck cruise vessel from the wharf, past Mitre Peak and out towards the Tasman Sea.', color:'#cfe5e8', angle:[3.8,2.1,-4.6]},
   {key:'helicopter', asset:'helicopter', day:11, title:'Above the glacier', location:'Franz Josef',
-   text:'The morning helicopter carries us up from the West Coast to the blue ice.', color:'#e9dfca', angle:[4.5,2,-3]}
+   text:'The morning glacier helicopter with alpine snow bear-paws carries us up to the blue ice.', color:'#e9dfca', angle:[4.2,1.8,-3.8]}
 ];
 
 function makeFleetDisplay(models,fleet){

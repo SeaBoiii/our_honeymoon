@@ -12,38 +12,46 @@ function finishLandscape(root){
     if(!o.isMesh)return;
     const lake=/lake/i.test(o.name)||/lake/i.test(o.parent?.name||'');
     if(!lake){o.geometry.computeVertexNormals();o.material.flatShading=false;}
+    else{o.material.roughness=.22;o.material.metalness=.08;}
     const m=o.material;
     m.onBeforeCompile=shader=>{
       shader.vertexShader='varying vec3 atlasWorld;\n'+shader.vertexShader.replace('#include <begin_vertex>',
         '#include <begin_vertex>\natlasWorld=(modelMatrix*vec4(transformed,1.)).xyz;');
       const tint=lake?`
         vec2 p=atlasWorld.xz;
-        float waves=atlasNoise(vec2(p.x*58.+p.y*12.,p.y*237.))*.65+atlasNoise(vec2(p.x*30.,p.y*80.))*.35;
-        float soft=1.-smoothstep(.002,.017,max(fwidth(p.x),fwidth(p.y)));
-        diffuseColor.rgb*=.87+soft*(waves-.5)*.21;
-        diffuseColor.rgb+=vec3(.016,.03,.033)*smoothstep(.65,.86,waves)*soft;`:`
+        float waves=atlasNoise(vec2(p.x*64.+p.y*14.,p.y*248.))*.58+atlasNoise(vec2(p.x*26.-p.y*11.,p.y*86.))*.42;
+        float broad=atlasNoise(p*3.8);
+        float soft=1.-smoothstep(.002,.022,max(fwidth(p.x),fwidth(p.y)));
+        diffuseColor.rgb=mix(diffuseColor.rgb*vec3(.88,.96,1.02),diffuseColor.rgb*vec3(1.06,1.04,.98),broad);
+        diffuseColor.rgb*=.90+soft*(waves-.5)*.22;
+        diffuseColor.rgb+=vec3(.028,.052,.058)*smoothstep(.66,.88,waves)*soft;`:`
         vec2 p=atlasWorld.xz;
-        float coarse=atlasNoise(p*5.3)*.6+atlasNoise(p*24.)*.4;
-        float detail=1.-smoothstep(.002,.04,max(fwidth(p.x),fwidth(p.y)));
-        float grain=atlasNoise(p*128.)*.60+atlasNoise(p*380.)*.40;
+        float coarse=atlasNoise(p*4.8)*.55+atlasNoise(p*21.)*.45;
+        float detail=1.-smoothstep(.002,.042,max(fwidth(p.x),fwidth(p.y)));
+        float grain=atlasNoise(p*118.)*.58+atlasNoise(p*340.)*.42;
         float height=atlasWorld.y;
-        float plain=smoothstep(2.,7.,p.x)*(1.-smoothstep(-2.,1.,p.y))*(1.-smoothstep(.16,.33,height));
+        float plain=smoothstep(2.5,7.8,p.x)*(1.-smoothstep(-1.8,1.2,p.y))*(1.-smoothstep(.14,.30,height));
         // Riccarton and the airport suburbs are urban gardens on the plains.
-        float suburb=1.-smoothstep(.45,.78,distance(p,vec2(16.56,-5.42)));
+        float suburb=1.-smoothstep(.45,.82,distance(p,vec2(16.56,-5.42)));
         plain*=1.-suburb;
-        vec2 uvField=mat2(.956,-.292,.292,.956)*p*vec2(11.,7.);
-        vec2 parcel=floor(uvField),boundary=min(fract(uvField),1.-fract(uvField));
-        float field=atlasHash(parcel);
-        float hedge=1.-smoothstep(.012,.042,min(boundary.x,boundary.y));
-        vec3 pasture=mix(vec3(.28,.39,.135),vec3(.67,.58,.31),field)*(.94+.13*grain);
-        diffuseColor.rgb=mix(diffuseColor.rgb,pasture,plain*.58);
-        diffuseColor.rgb*=1.-hedge*.29*plain*detail;
-        float folds=atlasNoise(vec2(p.x*33.+p.y*13.,p.y*5.))*.62+grain*.38;
-        diffuseColor.rgb*=.76+.32*coarse+detail*((grain-.5)*.26+(folds-.5)*.19);
-        float outcrop=smoothstep(.48,.86,height)*smoothstep(.48,.85,folds);
-        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.42,.43,.38),outcrop*.31);`;
+        // Multi-scale organic Canterbury patchwork (replaces rigid checkerboard grid)
+        vec2 warp=vec2(atlasNoise(p*2.6)-.5,atlasNoise(p*2.6+13.7)-.5)*.14;
+        vec2 uvA=mat2(.956,-.292,.292,.956)*(p+warp)*vec2(8.5,5.2);
+        vec2 uvB=mat2(.89,-.45,.45,.89)*(p-warp*.7)*vec2(4.2,6.4);
+        vec2 parcelA=floor(uvA),parcelB=floor(uvB);
+        float pick=step(.48,atlasHash(parcelB));
+        vec2 boundary=mix(min(fract(uvA),1.-fract(uvA)),min(fract(uvB),1.-fract(uvB)),pick);
+        float field=mix(atlasHash(parcelA),atlasHash(parcelB+7.1),pick);
+        float hedge=1.-smoothstep(.008,.028,min(boundary.x,boundary.y));
+        vec3 pasture=mix(vec3(.34,.47,.21),vec3(.64,.59,.35),field)*(.92+.15*grain);
+        diffuseColor.rgb=mix(diffuseColor.rgb,pasture,plain*.44);
+        diffuseColor.rgb*=1.-hedge*.18*plain*detail;
+        float folds=atlasNoise(vec2(p.x*31.+p.y*12.,p.y*6.))*.60+grain*.40;
+        diffuseColor.rgb*=.80+.28*coarse+detail*((grain-.5)*.22+(folds-.5)*.16);
+        float outcrop=smoothstep(.44,.84,height)*smoothstep(.48,.84,folds);
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.41,.43,.40),outcrop*.28);`;
       shader.fragmentShader='varying vec3 atlasWorld;\n'+noise+'\n'+shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+tint);
     };
-    m.customProgramCacheKey=()=>lake?'atlas-water-1':'atlas-ground-2';m.needsUpdate=true;
+    m.customProgramCacheKey=()=>lake?'atlas-water-2':'atlas-ground-3';m.needsUpdate=true;
   });
 }

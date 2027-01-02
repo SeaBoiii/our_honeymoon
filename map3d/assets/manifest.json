@@ -18,11 +18,11 @@
   {
     "file": "car.glb",
     "root": "Car",
-    "triangles": 27508,
+    "triangles": 17488,
     "bbox_min": [
       -1.07,
       -2.41,
-      0.0
+      -0.0
     ],
     "bbox_max": [
       1.07,
@@ -34,15 +34,15 @@
   {
     "file": "coach.glb",
     "root": "Coach",
-    "triangles": 2816,
+    "triangles": 4796,
     "bbox_min": [
       -1.45,
-      -6.299999,
+      -6.3,
       0.0
     ],
     "bbox_max": [
       1.45,
-      6.300001,
+      6.3,
       3.55
     ],
     "notes": "Generic white touring coach; +Y forward."
@@ -50,7 +50,7 @@
   {
     "file": "helicopter.glb",
     "root": "Helicopter",
-    "triangles": 2500,
+    "triangles": 4284,
     "bbox_min": [
       -5.35,
       -6.45,
@@ -66,7 +66,7 @@
   {
     "file": "boat.glb",
     "root": "Boat",
-    "triangles": 4392,
+    "triangles": 5961,
     "bbox_min": [
       -4.3,
       -12.0,
@@ -74,7 +74,7 @@
     ],
     "bbox_max": [
       4.3,
-      12.000002,
+      12.0,
       8.3
     ],
     "notes": "Two-deck fiord cruise boat; +Y forward."
@@ -82,9 +82,9 @@
   {
     "file": "plane.glb",
     "root": "Plane",
-    "triangles": 1724,
+    "triangles": 7286,
     "bbox_min": [
-      -29.999996,
+      -30.0,
       -32.0,
       0.0
     ],
@@ -98,79 +98,79 @@
   {
     "file": "church_stone.glb",
     "root": "StoneChurch",
-    "triangles": 7904,
+    "triangles": 10420,
     "bbox_min": [
-      -0.314378,
+      -0.32287,
       -0.5,
       0.0
     ],
     "bbox_max": [
-      0.314378,
+      0.32287,
       0.5,
-      0.924642
+      0.930942
     ],
     "notes": "Stone lakeside chapel and bell tower."
   },
   {
     "file": "observatory.glb",
     "root": "Observatory",
-    "triangles": 8526,
+    "triangles": 8988,
     "bbox_min": [
-      -0.491266,
+      -0.4689,
       -0.5,
       0.0
     ],
     "bbox_max": [
-      0.491266,
+      0.4689,
       0.5,
-      0.843777
+      0.767256
     ],
     "notes": "Shutter rails, segmented dome, walkway, access stairs and handrails."
   },
   {
     "file": "lone_tree.glb",
     "root": "LoneTree",
-    "triangles": 10984,
+    "triangles": 15164,
     "bbox_min": [
       -0.5,
-      -0.49644,
-      -0.0
+      -0.5,
+      0.0
     ],
     "bbox_max": [
       0.5,
-      0.49644,
-      0.843419
+      0.5,
+      0.805914
     ],
     "notes": "Bent willow trunk, hanging shoots, lanceolate leaves and a shingle shoal."
   },
   {
     "file": "hot_tub.glb",
     "root": "HotTub",
-    "triangles": 3340,
+    "triangles": 7164,
     "bbox_min": [
       -0.5,
-      -0.410227,
+      -0.43682,
       0.0
     ],
     "bbox_max": [
       0.5,
-      0.410227,
-      0.702273
+      0.43682,
+      0.769662
     ],
     "notes": "Cedar tub for two on a cliff deck."
   },
   {
     "file": "mosque.glb",
     "root": "Mosque",
-    "triangles": 8022,
+    "triangles": 9988,
     "bbox_min": [
-      -0.455941,
-      -0.371287,
+      -0.431718,
+      -0.378855,
       0.0
     ],
     "bbox_max": [
-      0.455941,
-      0.371287,
+      0.431718,
+      0.378855,
       1.0
     ],
     "notes": "Prayer hall with arched glazing, stonework, dome and a balustraded minaret."
@@ -178,7 +178,7 @@
   {
     "file": "city.glb",
     "root": "City",
-    "triangles": 7132,
+    "triangles": 7596,
     "bbox_min": [
       -0.5,
       -0.5,
@@ -187,70 +187,70 @@
     "bbox_max": [
       0.5,
       0.5,
-      0.568
+      0.579245
     ],
     "notes": "Twelve buildings and street."
   },
   {
     "file": "glowworm_cave.glb",
     "root": "Cave",
-    "triangles": 21604,
+    "triangles": 17943,
     "bbox_min": [
       -0.5,
-      -0.493621,
+      -0.461636,
       0.0
     ],
     "bbox_max": [
       0.5,
-      0.493621,
-      0.593238
+      0.461636,
+      0.558548
     ],
     "notes": "Cave arch, small boat, emissive glow points."
   },
   {
     "file": "ski_lift.glb",
     "root": "SkiLift",
-    "triangles": 4028,
+    "triangles": 10742,
     "bbox_min": [
+      -0.391492,
       -0.5,
-      -0.316667,
       0.0
     ],
     "bbox_max": [
+      0.391492,
       0.5,
-      0.316667,
-      0.699033
+      0.504461
     ],
     "notes": "Three towers, cable and hanging chairs."
   },
   {
     "file": "glacier_ice.glb",
     "root": "GlacierIce",
-    "triangles": 16060,
+    "triangles": 12990,
     "bbox_min": [
-      -0.472879,
+      -0.40833,
       -0.5,
-      -0.0
+      0.0
     ],
     "bbox_max": [
-      0.472879,
+      0.40833,
       0.5,
-      0.536732
+      0.478369
     ],
     "notes": "Faceted ice tongue and open crevasses."
   },
   {
     "file": "pine_tree.glb",
     "root": "PineTree",
-    "triangles": 8044,
+    "triangles": 4744,
     "bbox_min": [
-      -0.29199,
-      -0.279745,
+      -0.295897,
+      -0.278196,
       0.0
     ],
     "bbox_max": [
-      0.29199,
-      0.279745,
+      0.295897,
+      0.278196,
       1.0
     ],
     "notes": "Conifer."
@@ -258,46 +258,46 @@
   {
     "file": "beech_tree.glb",
     "root": "BeechTree",
-    "triangles": 7384,
+    "triangles": 5764,
     "bbox_min": [
-      -0.316259,
-      -0.290032,
-      0.031122
+      -0.386972,
+      -0.369972,
+      0.0
     ],
     "bbox_max": [
-      0.294989,
-      0.290033,
-      0.82759
+      0.386972,
+      0.369972,
+      1.0
     ],
     "notes": "Rounded native tree."
   },
   {
     "file": "sheep.glb",
     "root": "Sheep",
-    "triangles": 14236,
+    "triangles": 12668,
     "bbox_min": [
-      -0.226284,
-      -0.455234,
-      0.048421
+      -0.24878,
+      -0.5,
+      0.0
     ],
     "bbox_max": [
-      0.210516,
-      0.435816,
-      0.695544
+      0.24878,
+      0.5,
+      0.720226
     ],
     "notes": "Wool body, dark head and four legs."
   },
   {
     "file": "pin.glb",
     "root": "Pin",
-    "triangles": 704,
+    "triangles": 1152,
     "bbox_min": [
-      -0.349996,
+      -0.349659,
       -0.065,
       0.0
     ],
     "bbox_max": [
-      0.349996,
+      0.349659,
       0.065,
       1.0
     ],
@@ -306,16 +306,16 @@
   {
     "file": "hooker_valley.glb",
     "root": "HookerValley",
-    "triangles": 27415,
+    "triangles": 19124,
     "bbox_min": [
       -0.5,
-      -0.341761,
+      -0.34158,
       0.0
     ],
     "bbox_max": [
       0.5,
-      0.341761,
-      0.437853
+      0.34158,
+      0.450293
     ],
     "notes": "Alpine valley miniature with a braided river and a suspended timber footbridge."
   }

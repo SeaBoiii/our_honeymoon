@@ -99,19 +99,27 @@ road_xy = np.array(road_xy); road_e = np.array(road_e)
 
 # divide line (for wet-west vs dry-east colouring)
 DIV = np.array([P(lo, la) for lo, la in [(172.72,-41.05),(172.25,-41.85),(171.85,-42.45),(171.55,-42.95),(170.72,-43.30),(170.142,-43.595),(169.63,-43.98),(169.05,-44.30),(168.53,-44.70),(168.05,-45.15),(167.55,-45.65),(167.15,-46.0)]])
-def west(x, y):
-    o = np.argsort(DIV[:, 1]); return x < np.interp(y, DIV[o, 1], DIV[o, 0])
+def west_weight(x, y):
+    o = np.argsort(DIV[:, 1])
+    noise = (.55 * np.sin(x * .42 + y * .31) * np.cos(x * .27 - y * .48)
+             + .30 * np.sin(x * 1.13 - y * .92 + 1.7) * np.cos(x * .87 + y * 1.24 - .8))
+    t = np.clip((np.interp(y, DIV[o, 1], DIV[o, 0]) - x + .95 * noise + 1.45) / 3.0, 0.0, 1.0)
+    return t * t * (3.0 - 2.0 * t)
 
 def colours(x, y, h_m, slope):
-    W = west(x, y); c = np.zeros((len(x), 3))
-    pal = {k: np.array(srgb_lin(v)) for k, v in dict(low='#86A95F', mid='#A9B96A', tus='#D2B878', forest='#3E6A3C', forest2='#557552',
-                                                        brown='#A08F76', rock='#8C9398', snow='#F3F6F8', bush='#6F8D4F').items()}
-    c[:] = pal['low']
-    c[(h_m >= 150)] = pal['mid']
-    c[(h_m >= 400) & ~W] = pal['tus']; c[(h_m >= 150) & W] = pal['forest']
-    c[(h_m >= 800) & ~W] = pal['brown']; c[(h_m >= 800) & W] = pal['forest2']
-    c[(h_m >= 1150) | ((slope > .9) & (h_m > 600))] = pal['rock']
-    c[(h_m >= 1450) & (slope < 1.4)] = pal['snow']; c[h_m >= 2100] = pal['snow']
+    W = west_weight(x, y)
+    pal = {k: np.array(srgb_lin(v)) for k, v in dict(low='#87AA63', mid='#A5B86E', tus='#CFB371', forest='#3A6946',
+                                                     brown='#B2955E', rock='#7F878C', snow='#F2F6F7').items()}
+    c = np.tile(pal['low'], (len(x), 1))
+    def glaze(col, amt):
+        w = np.clip(amt, 0.0, 1.0)[:, None]
+        c[:] = c * (1.0 - w) + col[None, :] * w
+    glaze(pal['mid'], (1.0 - W) * np.clip((h_m - 60.0) / 220.0, 0.0, 1.0) * 0.65)
+    glaze(pal['tus'], (1.0 - W * 0.88) * np.clip((h_m - 220.0) / 400.0, 0.0, 1.0))
+    glaze(pal['brown'], (1.0 - W * 0.88) * np.clip((h_m - 600.0) / 380.0, 0.0, 1.0) * 0.55)
+    glaze(pal['forest'], W * np.clip((1180.0 - h_m) / 360.0, 0.0, 1.0))
+    glaze(pal['rock'], np.maximum(np.clip((h_m - 860.0) / 480.0, 0.0, 1.0), np.clip((slope - 0.42) / 0.63, 0.0, 1.0) * np.clip((h_m - 480.0) / 340.0, 0.0, 1.0)))
+    glaze(pal['snow'], np.clip((h_m - 1140.0) / 260.0, 0.0, 1.0) * np.clip((1.55 - slope) / 0.40, 0.0, 1.0))
     return c
 
 def build_island(name, ring_ll, step, lakes, col, flat_m=None):

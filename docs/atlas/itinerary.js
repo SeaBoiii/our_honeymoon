@@ -1,16 +1,16 @@
 /* The driving tour and the destination chapters use the same island and route geometries. */
 const itineraryLandmarks=[
-  // Asset, map position, original broad-map extent, illustrative extent in metres, fallback colour.
-  ['hooker_valley',[-43.72,170.10],.72,610,'#8b9b83'],
-  ['city',[-43.532,172.636],.16,130,'#ccc'],
-  ['mosque',[-43.545,172.56],.26,42,'#eee',[-43.53289,172.61181]],
-  ['church_stone',[-44.015,170.50],.22,21,'#a98',[-44.00334,170.48236]],
-  ['observatory',[-43.975,170.455],.22,26,'#ddd'],
-  ['lone_tree',[-44.693,169.115],.20,16,'#7a6'],
-  ['glowworm_cave',[-45.29495,167.7269],.26,52,'#556'],
-  ['hot_tub',[-44.985,168.66],.20,12,'#a86',[-44.981,168.68543]],
-  ['ski_lift',[-44.92,168.745],.40,155,'#ddd'],
-  ['glacier_ice',[-43.505,170.30],.60,320,'#cdeffa']
+  // Asset, map position, original broad-map extent, illustrative extent in metres, fallback colour, itinerary site, yaw (rad), sink ratio.
+  ['hooker_valley',[-43.72,170.10],.72,420,'#8b9b83',[-43.758,170.130],0,.085],
+  ['city',[-43.532,172.636],.16,130,'#ccc',null,0,0],
+  ['mosque',[-43.545,172.56],.26,42,'#eee',[-43.53289,172.61181],0,.01],
+  ['church_stone',[-44.015,170.50],.22,21,'#a98',[-44.00334,170.48236],-.32,.04],
+  ['observatory',[-43.975,170.455],.22,26,'#ddd',null,0,.055],
+  ['lone_tree',[-44.693,169.115],.20,16,'#7a6',null,0,.04],
+  ['glowworm_cave',[-45.29495,167.7269],.26,52,'#556',[-45.29468,167.72891],Math.PI*.52,.02],
+  ['hot_tub',[-44.985,168.66],.20,12,'#a86',[-44.981,168.68543],0,.05],
+  ['ski_lift',[-44.92,168.745],.40,155,'#ddd',[-44.922,168.742],.42,.17],
+  ['glacier_ice',[-43.505,170.30],.60,310,'#cdeffa',null,-.36,.12]
 ];
 
 function fullDriveRequested(){
@@ -29,7 +29,7 @@ function buildItinerary(full,landmarks,project,terrain,water,requested){
     if(typeof where==='string'){
       const landmark=landmarks.get(where);
       at=landmark.center.clone();
-      distance=landmark.extent*2.85;
+      distance=landmark.extent*(where==='hooker_valley'?1.65:where==='glacier_ice'?1.85:where==='thermal_pools'?1.70:where==='ski_lift'?2.05:2.65);
     }else{
       const p=project(...where);
       at=new THREE.Vector3(p.x,Math.max(terrain.height(p.x,p.z)??-.018,water.height(p.x,p.z)??-.018),p.z);
@@ -39,7 +39,7 @@ function buildItinerary(full,landmarks,project,terrain,water,requested){
   }
   function clip(id,day,mode,title,seconds,from=0,to=1,key){
     const leg=full.find(l=>l.day===day&&l.mode===mode&&(!key||l.key===key));
-    if(leg)chapters.push({...leg,id,title,dur:seconds,from,to,viewDistance:mode==='boat'?.55:undefined});
+    if(leg)chapters.push({...leg,id,title,dur:seconds,from,to,viewDistance:mode==='boat'?.125:undefined});
   }
   function extra(id,...args){
     if(id===requested||requested==='all'){visit(id,...args);chapters.at(-1).directOnly=true;}
@@ -132,14 +132,18 @@ function parkBesideLandmark(vehicle,landmark,spec,metre,terrain,water,eye){
 }
 
 // The direction points from the landmark towards the visitor's camera.
-// A low view from the south shore puts Lake Tekapo and the Alps behind the chapel.
+// Each shot frames the landmark's hero facade with its alpine or lakeside setting behind.
 const activityViews = {
-  'tekapo-chapel': {eye:[.23,.082,1],clearance:.0007,orbit:.018},
+  'al-noor': {eye:[-.52,.30,.85],clearance:.001,orbit:.022},
+  'tekapo-chapel': {eye:[.72,.20,.74],clearance:.0008,orbit:.018},
+  'tekapo-springs': {eye:[.82,.26,.62],clearance:.001,orbit:.022},
+  'mount-john': {eye:[-.46,.20,.88],clearance:.001,orbit:.022},
+  'hooker-valley': {eye:[.22,.36,.95],clearance:.002,orbit:.022},
   'wanaka-tree': {eye:[.30,.13,1],clearance:.001,orbit:.025,dusk:true},
+  'glowworm-caves': {eye:[.95,.22,.34],clearance:.001,orbit:.018},
   'onsen-sunset': {eye:[-.50,.21,-.94],clearance:.0008,orbit:.015,dusk:true},
-  'tekapo-springs': {eye:[-.70,.19,.72],clearance:.001,orbit:.025},
-  'mount-john': {eye:[-.48,.14,.90],clearance:.001,orbit:.025},
-  'coronet-ski': {eye:[.70,.31,.72],clearance:.002,orbit:.035}
+  'coronet-ski': {eye:[.78,.28,.66],clearance:.002,orbit:.025},
+  'glacier-hike': {eye:[-.58,.36,.82],clearance:.002,orbit:.024}
 };
 
 function makeEveningSky(){
@@ -183,23 +187,59 @@ function addShotoverRiver(lines,scene,project,terrain){
 }
 
 function makeThermalPools(){
+  // Terraced downhill toward Lake Tekapo (+X) with deep schist retaining foundations
+  // so no terrace floats over the hillside or gets buried under the upper slope!
   const site=new THREE.Group();
-  const mat=color=>new THREE.MeshStandardMaterial({color,roughness:.76});
-  const deck=mat('#ac9173'),rim=mat('#d5c6aa'),water=mat('#68b8c0'),steel=mat('#afb9b8');
-  water.roughness=.24;
-  const cylinder=new THREE.CylinderGeometry(1,1,1,64);
+  const mat=(color,roughness=.78,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+  const stone=mat('#8b8677',.90),deck=mat('#aa825d',.78),rim=mat('#d8ccb2',.76);
+  const water=mat('#4bc2cc',.18,.06),steel=mat('#c2cac9',.32,.65);
+  const roof=mat('#495357',.56,.25),glass=mat('#234658',.16,.30);
+  const lamp=new THREE.MeshStandardMaterial({color:'#ffe5a3',emissive:'#ffcb6e',emissiveIntensity:1.6,roughness:.25});
+  const steamMat=new THREE.MeshStandardMaterial({color:'#f6f3ed',transparent:true,opacity:.26,roughness:.9,depthWrite:false});
+  const cylinder=new THREE.CylinderGeometry(1,1,1,48);
+  const skirt=5.2; // deep retaining footing below datum y=0 (seated into the hillside)
   function oval(x,y,z,w,h,d,material){
     const mesh=new THREE.Mesh(cylinder,material);
     mesh.position.set(x,y,z);mesh.scale.set(w,h,d);site.add(mesh);
   }
-  for(const [x,z,w,d,h] of [[-9,2,7,4.3,1.1],[3,-3.5,6.3,4.3,1.8],[11.7,4.2,4.8,3.4,2.5]]){
-    oval(x,h/2,z,w+1.6,h,d+1.6,deck);
-    oval(x,h+.13,z,w+.3,.26,d+.3,rim);
-    oval(x,h+.22,z,w,.13,d,water);
-    for(const offset of [-.45,.45]){
-      const curve=new THREE.CatmullRomCurve3([[x+offset,h,z+d+1.1],[x+offset,h+1.15,z+d+.8],[x+offset,h+1.2,z+d],[x+offset,h+.13,z+d-.6]].map(p=>new THREE.Vector3(...p)));
-      site.add(new THREE.Mesh(new THREE.TubeGeometry(curve,12,.085,6,false),steel));
+  // Upper west pool -> middle pool -> lower lake-view infinity pool (matches Lake Tekapo slope!)
+  const tiers=[[-8.8,2.2,6.2,4.1,4.4],[2.0,-3.0,6.0,4.1,2.8],[11.2,3.6,5.4,3.7,1.3]];
+  for(const [x,z,w,d,h] of tiers){
+    const totalH=skirt+h;
+    // Deep schist retaining wall extending down into the mountain slope
+    oval(x,totalH/2-skirt,z,w+2.1,totalH,d+2.1,stone);
+    // Warm cedar wraparound deck slab atop the retaining wall
+    oval(x,h+.10,z,w+1.95,.34,d+1.95,deck);
+    // Dressed stone coping rim & turquoise thermal water
+    oval(x,h+.34,z,w+.38,.26,d+.38,rim);
+    oval(x,h+.42,z,w,.14,d,water);
+    // Stainless steel entry handrails
+    for(const offset of [-.48,.48]){
+      const curve=new THREE.CatmullRomCurve3([[x+offset,h+.24,z+d+1.1],[x+offset,h+1.35,z+d+.8],[x+offset,h+1.4,z+d],[x+offset,h+.36,z+d-.6]].map(p=>new THREE.Vector3(...p)));
+      site.add(new THREE.Mesh(new THREE.TubeGeometry(curve,12,.095,6,false),steel));
     }
+    // Delicate rising steam puff above each warm pool
+    const puff=new THREE.Mesh(new THREE.SphereGeometry(1.15,12,8),steamMat);
+    puff.scale.set(1.8,.75,1.3);puff.position.set(x,h+1.7,z);site.add(puff);
+  }
+  // Alpine cedar bathhouse pavilion perched on the uphill western terrace (proud of the slope!)
+  const bhX=-12.8,bhZ=-5.0,bhFloor=8.6;
+  const baseBox=new THREE.Mesh(new THREE.BoxGeometry(8.6,skirt+bhFloor,6.8),stone);
+  baseBox.position.set(bhX,(bhFloor-skirt)/2,bhZ);site.add(baseBox);
+  const bhDeck=new THREE.Mesh(new THREE.BoxGeometry(9.4,.42,7.6),deck);
+  bhDeck.position.set(bhX+.6,bhFloor+.2,bhZ);site.add(bhDeck);
+  const cabin=new THREE.Mesh(new THREE.BoxGeometry(7.6,3.4,5.8),deck);
+  cabin.position.set(bhX,bhFloor+2.0,bhZ);site.add(cabin);
+  const cabinGlass=new THREE.Mesh(new THREE.BoxGeometry(.28,2.1,4.6),new THREE.MeshStandardMaterial({color:'#ffdca0',emissive:'#f5b962',emissiveIntensity:.75,roughness:.22}));
+  cabinGlass.position.set(bhX+3.82,bhFloor+2.1,bhZ);site.add(cabinGlass);
+  const cabinRoof=new THREE.Mesh(new THREE.BoxGeometry(9.2,.55,7.2),roof);
+  cabinRoof.position.set(bhX+.3,bhFloor+4.0,bhZ);cabinRoof.rotation.z=-.14;site.add(cabinRoof);
+  // Warm bollard lights along the lakeside terrace
+  for(const [lx,ly,lz] of [[-2.0,4.7,5.2],[7.6,3.1,-1.0],[15.2,1.6,5.8]]){
+    const post=new THREE.Mesh(new THREE.CylinderGeometry(.14,.16,1.1,8),steel);
+    post.position.set(lx,ly+.55,lz);site.add(post);
+    const bulb=new THREE.Mesh(new THREE.SphereGeometry(.22,10,8),lamp);
+    bulb.position.set(lx,ly+1.15,lz);site.add(bulb);
   }
   return site;
 }
@@ -208,18 +248,26 @@ function placeTourLandmarks(fit,models,scene,project,ground,water,coarseHeight,m
   const landmarks=new Map();
   if(!drive){
     const p=project(-43.99474,170.4613);
-    const pools=makeThermalPools(),extent=50*metre;
+    const pools=makeThermalPools(),extent=52*metre;
     const obj=fit(pools,extent,'#69b9bd');
-    obj.position.set(p.x,ground.height(p.x,p.z)??0,p.z);
+    // Embed the deep retaining foundation cleanly below the slope datum so all 3 pools + bathhouse sit flush!
+    const y=(ground.height(p.x,p.z)??0)-extent*.09;
+    obj.position.set(p.x,y,p.z);
+    if(shadows)obj.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;}});
     scene.add(obj);
     const bounds=new THREE.Box3().setFromObject(obj);
-    landmarks.set('thermal_pools',{bounds,center:bounds.getCenter(new THREE.Vector3()),extent});
+    const center=bounds.getCenter(new THREE.Vector3());
+    center.y=(ground.height(p.x,p.z)??0)+extent*.09;
+    landmarks.set('thermal_pools',{name:'thermal_pools',bounds,center,extent});
   }
-  for(const [name,ll,original,span,color,site] of itineraryLandmarks){
+  for(const [name,ll,original,span,color,site,yaw=0,sink=0] of itineraryLandmarks){
     const p=project(...(!drive&&site?site:ll)),extent=drive?original:span*metre;
     const obj=fit(models[name],extent,color);
-    const y=drive?coarseHeight(p.x,p.z):Math.max(ground.height(p.x,p.z)??-.018,water.height(p.x,p.z)??-.018);
-    obj.position.set(p.x,y,p.z);obj.name=name;
+    let y=drive?coarseHeight(p.x,p.z):Math.max(ground.height(p.x,p.z)??-.018,water.height(p.x,p.z)??-.018);
+    if(!drive&&sink)y-=extent*sink;
+    obj.position.set(p.x,y,p.z);
+    if(!drive&&yaw)obj.rotation.y=yaw;
+    obj.name=name;
     if(shadows)obj.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;}});
     scene.add(obj);
     const bounds=new THREE.Box3().setFromObject(obj);

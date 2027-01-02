@@ -15,11 +15,16 @@ function createEveningViews(canvas, mapControls) {
   };
   const cache = new Map();
   const world = new THREE.Scene();
-  world.add(new THREE.HemisphereLight('#fbe1d6', '#8b8598', 0.95));
-  const sun = new THREE.DirectionalLight('#ffb482', 1.22);
-  sun.position.set(-6, 3.6, -1.5);
+  world.add(new THREE.HemisphereLight('#fbe1d6', '#8b8598', 0.92));
+  const sun = new THREE.DirectionalLight('#ffb482', 1.28);
+  sun.position.set(-6, 4.4, -1.8);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024);
+  Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: 0.5, far: 22 });
+  sun.shadow.bias = -0.0008;
+  sun.shadow.normalBias = 0.015;
   world.add(sun);
-  const fill = new THREE.DirectionalLight('#c4caff', 0.43);
+  const fill = new THREE.DirectionalLight('#c4caff', 0.45);
   fill.position.set(3, 5, 4);
   world.add(fill);
   const sky = makeEveningSky();
@@ -43,6 +48,12 @@ function createEveningViews(canvas, mapControls) {
     new THREE.GLTFLoader().load(
       '../atlas/' + shot.file + '-evening.glb',
       (asset) => {
+        asset.scene.traverse((o) => {
+          if (o.isMesh) {
+            o.castShadow = !o.material?.transparent;
+            o.receiveShadow = true;
+          }
+        });
         cache.set(shot.file, asset.scene);
       },
       undefined,

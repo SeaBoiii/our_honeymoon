@@ -77,7 +77,7 @@ def constrained_grid(ring, step, lake_rings=(), landmarks=()):
     return xy,[face for face,k in zip(triangles,keep) if k]
 
 
-def terrain_colors(obj, xy, z, west):
+def terrain_colors(obj, xy, z, west_dist):
     mesh=obj.data
     xyz=np.column_stack((xy,z))
     tri=np.array([tuple(p.vertices) for p in mesh.polygons],dtype=int)
@@ -87,16 +87,22 @@ def terrain_colors(obj, xy, z, west):
     slope=np.zeros(len(xy))
     for i in range(3):
         np.maximum.at(slope,tri[:,i],steep/HEIGHT_EXAGGERATION)
+    x,y=xy[:,0],xy[:,1]
+    noise=(.55*np.sin(x*.42+y*.31)*np.cos(x*.27-y*.48)+.30*np.sin(x*1.13-y*.92+1.7)*np.cos(x*.87+y*1.24-.8)
+           +.15*np.sin(x*2.75+y*2.15+.5)*np.cos(x*2.31-y*2.95+2.1))
+    # Smooth orographic rain-shadow blend (~28 km transition perturbed by noise; no hard diagonal seam!)
+    wt=np.clip((west_dist+.95*noise+1.45)/3.0,0.,1.)
+    west=wt*wt*(3-2*wt)
     h=z/HEIGHT_SCALE
-    colors=np.tile(rgba('#789b72'),(len(xy),1))
+    colors=np.tile(rgba('#7b9f68'),(len(xy),1))
     def glaze(color, amount):
         weight=np.clip(amount,0.,1.)[:,None]
         colors[:]=colors*(1-weight)+np.asarray(rgba(color))*weight
-    glaze('#c3ae74',(~west)*np.clip((h-240)/440,0,1))
-    glaze('#3b6e56',west*np.clip((1160-h)/310,0,1))
-    glaze('#798990',np.maximum((h-830)/480,(slope-.40)/.65)*np.clip((h-540)/330,0,1))
-    snowline=np.where((slope>=.15)&(slope<.7),1060.,1220.)
-    glaze('#eff4ed',np.clip((h-snowline)/190,0,1)*np.clip((1.48-slope)/.3,0,1))
+    glaze('#c7ae6e',(1-west*.88)*np.clip((h-220-70*noise)/400,0,1))
+    glaze('#326249',west*np.clip((1180+90*noise-h)/360,0,1))
+    glaze('#7b888e',np.maximum((h-860-90*noise)/480,(slope-.42)/.63)*np.clip((h-480)/340,0,1))
+    snowline=np.where((slope>=.14)&(slope<.72),1070.,1230.)+85*noise
+    glaze('#f0f5f2',np.clip((h-snowline+60)/240,0,1)*np.clip((1.55-slope)/.4,0,1))
     attr=mesh.color_attributes.new(name='Color',type='BYTE_COLOR',domain='POINT')
     attr.data.foreach_set('color',colors.astype(np.float32).ravel())
     mesh.color_attributes.active_color_index=len(mesh.color_attributes)-1
@@ -151,7 +157,7 @@ def build_terrain():
         obj=mesh_object('Terrain' if main else name,np.column_stack((xy,z)).tolist(),faces,col,terrain)
         if main:
             terrain=obj
-        terrain_colors(obj,xy,z,x<divide_x_at_y(y))
+        terrain_colors(obj,xy,z,divide_x_at_y(y)-x)
         print('[terrain] %s: %d triangles; grid %.3f' % (obj.name,len(faces),step))
         if main:
             indices=[int(np.argmin(np.sum((xy-np.array(p))**2,axis=1))) for p in controls[:len(SAMPLE_LOCATIONS)]]

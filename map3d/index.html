@@ -297,15 +297,30 @@ function gcPath(a,b,n){const va=gv(a[0],a[1],1).normalize(),vb=gv(b[0],b[1],1).n
 
 // South Island diorama
 const scene=new THREE.Scene();
-const DAY=new THREE.Color('#d4e5de'),NIGHT=new THREE.Color('#0b1430'),skyCol=DAY.clone();
+const DAY=new THREE.Color('#cce2df'),NIGHT=new THREE.Color('#0a132c'),skyCol=DAY.clone();
 const eveningSky=makeEveningSky();scene.add(eveningSky);
 const renderEvening=createEveningViews(canvas,controls);
-scene.background=skyCol;scene.fog=new THREE.FogExp2(skyCol,.0035);
-const hemi=new THREE.HemisphereLight('#f1f6ef','#6f785d',.9);scene.add(hemi);
-const sun=new THREE.DirectionalLight('#fff1dc',1.1);sun.position.set(-32,24,14);scene.add(sun);
-const sea=new THREE.Mesh(new THREE.PlaneGeometry(900,900),new THREE.MeshStandardMaterial({color:'#2d7d9e',roughness:.55,metalness:.05}));
-sea.rotation.x=-Math.PI/2;sea.position.y=-.018;scene.add(sea);
-const nzStars=stars(1800,380);nzStars.material.opacity=0;nzStars.position.y=-40;scene.add(nzStars);
+scene.background=skyCol;scene.fog=new THREE.FogExp2(skyCol,.0032);
+const hemi=new THREE.HemisphereLight('#eef7f4','#6a735b',.88);scene.add(hemi);
+const sun=new THREE.DirectionalLight('#fff2dd',1.22);sun.position.set(-32,26,16);scene.add(sun);scene.add(sun.target);
+sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-12,right:12,top:12,bottom:-12,near:.1,far:120});
+sun.shadow.bias=-.00005;sun.shadow.normalBias=.008;
+// Atmospheric gradient sky dome (daylight azure -> warm misty horizon -> starry indigo night)
+const skyU={top:{value:new THREE.Color('#5a98c8')},horizon:{value:new THREE.Color('#dcebe6')},night:{value:0}};
+const skyDome=new THREE.Mesh(new THREE.SphereGeometry(620,32,16),new THREE.ShaderMaterial({uniforms:skyU,side:THREE.BackSide,depthWrite:false,fog:false,
+  vertexShader:'varying vec3 vP;void main(){vP=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:'uniform vec3 top;uniform vec3 horizon;uniform float night;varying vec3 vP;void main(){float h=clamp(vP.y*1.65,0.,1.);vec3 d=mix(horizon,top,pow(h,.58));vec3 n=mix(vec3(.045,.075,.17),vec3(.008,.016,.052),h);gl_FragColor=vec4(mix(d,n,night),1.);}'}));
+scene.add(skyDome);
+function rippleNormals(){const N=256,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d'),img=g.createImageData(N,N),R=new Float32Array(N*N);
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const u=x/N*Math.PI*2,v=y/N*Math.PI*2;R[y*N+x]=Math.sin(u*3+v*2)+.6*Math.sin(u*7-v*5+1.3)+.35*Math.sin(u*13+v*11+.4)+.25*Math.sin(-u*17+v*19);}
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const dx=R[y*N+(x+1)%N]-R[y*N+(x+N-1)%N],dy=R[((y+1)%N)*N+x]-R[((y+N-1)%N)*N+x],n=new THREE.Vector3(-dx,-dy,4.2).normalize(),k=4*(y*N+x);
+    img.data[k]=(n.x*.5+.5)*255;img.data[k+1]=(n.y*.5+.5)*255;img.data[k+2]=(n.z*.5+.5)*255;img.data[k+3]=255;}
+  g.putImageData(img,0,0);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(180,180);return t;}
+const seaNormals=rippleNormals();
+const sea=new THREE.Mesh(new THREE.PlaneGeometry(900,900,128,128),new THREE.MeshStandardMaterial({color:'#2d7d9e',roughness:.34,metalness:.08,normalMap:seaNormals,normalScale:new THREE.Vector2(.36,.36)}));
+sea.receiveShadow=true;sea.rotation.x=-Math.PI/2;sea.position.y=-.018;scene.add(sea);
+const nzStars=stars(2200,380);nzStars.material.opacity=0;nzStars.position.y=-40;scene.add(nzStars);
 
 // ---------- height grids from the terrain mesh ----------
 const terrainSurface=SurfaceTravel.terrainIndex(),lakeSurface=SurfaceTravel.terrainIndex(),scenery=[];
@@ -584,7 +599,7 @@ function snapCam(){
   }else {
     const distance=followDistance(L);
     const shot=activityViews[L.id];
-    const angle=shot ? new THREE.Vector3(...shot.eye) : L.site ? new THREE.Vector3(-.45,.50,.98) : new THREE.Vector3(-.45,.78,.78);
+    const angle=shot ? new THREE.Vector3(...shot.eye) : L.travel?.boat ? new THREE.Vector3(.55,.36,.75) : L.site ? new THREE.Vector3(-.45,.50,.98) : new THREE.Vector3(-.45,.78,.78);
     camera.position.copy(p).addScaledVector(angle.normalize(),distance);
     if(L.travel)chooseValleyView(terrainSurface,p,camera.position,distance);
   }
@@ -611,7 +626,8 @@ function followNZ(L,goal,dt,progress){
   const offset=camera.position.clone().sub(target);
   if(L.pts){
     const want=offset.clone().normalize().multiplyScalar(dist);
-    want.y=Math.max(.62*dist,Math.min(want.y,.83*dist));
+    const lo=L.travel?.boat?.30:.62,hi=L.travel?.boat?.52:.83;
+    want.y=Math.max(lo*dist,Math.min(want.y,hi*dist));
     offset.lerp(want.setLength(dist),1-Math.exp(-dt*2.2));
   }else offset.applyAxisAngle(UP,dt*(activityViews[L.id]?.orbit ?? .095));
   camera.position.copy(target).add(offset);
@@ -666,17 +682,28 @@ function frame(){
   if(!started){drawInset(null);if(parkedCar)parkedCar.visible=false;}
   if(chapterTimer>0){chapterTimer-=dt;if(chapterTimer<=0)$('chapter').classList.remove('show');}
   $('fade').style.opacity=fade.toFixed(3);
-  skyCol.copy(DAY).lerp(NIGHT,night);scene.fog.color.copy(skyCol);nzStars.material.opacity=night;hemi.intensity=.9-.6*night;sun.intensity=1.1-.85*night;
-  const near=Math.max(.00035,Math.min(.12,camera.position.distanceTo(controls.target)*.035));
+  skyCol.copy(DAY).lerp(NIGHT,night);scene.fog.color.copy(skyCol);nzStars.material.opacity=night;hemi.intensity=.88-.56*night;sun.intensity=1.22-.92*night;
+  const viewDistance=camera.position.distanceTo(controls.target);
+  if(world==='nz'&&!inspected){
+    const c=controls.target,r=Math.min(30,Math.max(.04,viewDistance*1.15)),span=Math.max(1.8,r*2.2);
+    sun.target.position.copy(c);sun.position.set(c.x-span*.72,c.y+span*1.05,c.z+span*.48);
+    Object.assign(sun.shadow.camera,{left:-r,right:r,top:r,bottom:-r,near:.05,far:span*3.2});
+    sun.shadow.normalBias=Math.min(.018,Math.max(.0003,r*.0035));
+    sun.shadow.camera.updateProjectionMatrix();
+    skyDome.position.copy(camera.position);skyU.night.value=night;
+    if(started){seaNormals.offset.x+=dt*.005;seaNormals.offset.y+=dt*.003;}
+  }
+  const near=Math.max(.00035,Math.min(.12,viewDistance*.035));
   if(Math.abs(near-camera.near)>near*.06){camera.near=near;camera.updateProjectionMatrix();}
   controls.update();
   const L=started?legs[curLeg]:null;
   if(follow&&L?.world==='nz'){
     const anchor=active?.visible?active.position:controls.target;
-    const minY=SurfaceTravel.cameraFloor(terrainSurface,anchor,camera.position,activityViews[L.id]?.clearance ?? (L.travel ? .032 : .006));
+    const minY=SurfaceTravel.cameraFloor(terrainSurface,anchor,camera.position,activityViews[L.id]?.clearance ?? (L.travel ? (L.travel.boat ? .012 : .032) : .006));
     if(camera.position.y<minY){camera.position.y=minY;camera.lookAt(controls.target);}
   }
   eveningSky.visible=world==='nz' && !!activityViews[L?.id]?.dusk;
+  skyDome.visible=!eveningSky.visible;
   if(eveningSky.visible){
     eveningSky.position.copy(camera.position);
     scene.fog.color.copy(eveningSky.material.uniforms.horizon.value);
@@ -686,9 +713,8 @@ function frame(){
     const viewHeight=2*camera.position.distanceTo(gPlane.position)*Math.tan(camera.fov*Math.PI/360);
     gPlane.scale.setScalar(viewHeight*48/(canvas.clientHeight*MODE.plane.len));
   }
-  const viewDistance=camera.position.distanceTo(controls.target);
   overviewRoads.userData.chartScale=viewDistance>5;
-  overviewRoads.visible=world==='nz'&&viewDistance>.54&&!inspected;
+  overviewRoads.visible=world==='nz'&&viewDistance>1.8&&!inspected;
   if(world==='nz'&&!inspected)for(const group of scenery)group.userData.update(controls.target,viewDistance,camera,follow?(L?.travel?active?.position:L?.site?L.at:null):null);
 
   if(!started)$('locator').hidden=true;
@@ -703,11 +729,11 @@ function frame(){
     locator.style.left=(tmp.x+1)*w/2+'px';locator.style.top=(1-tmp.y)*h/2+'px';
     locator.hidden=tmp.z<-1||tmp.z>1||Math.abs(tmp.x)>1||Math.abs(tmp.y)>1;
   }
-  labelEls.forEach(l=>{let vis=!inspected&&l.world===world && !(follow&&L?.site&&viewDistance<1);
+  labelEls.forEach(l=>{let vis=!inspected&&l.world===world && !(follow&&viewDistance<2.2);
     if(vis){tmp.copy(l.v).project(camera);vis=tmp.z<1&&Math.abs(tmp.x)<1.1&&Math.abs(tmp.y)<1.1;
       if(vis)vis=tmp.z>=-1;
       if(vis&&world==='globe')vis=l.v.clone().normalize().dot(camDir)>.25;}
-    if(vis&&world==='nz'){
+    if(vis){
       const x=(tmp.x+1)*w/2,y=(1-tmp.y)*h/2,half=5+l.el.textContent.length*3.2;
       vis=!placed.some(p=>Math.abs(p.y-y)<22&&Math.abs(p.x-x)<p.half+half);
       if(vis)placed.push({x,y,half});
@@ -744,20 +770,20 @@ addEventListener('resize',resize);
   const A=models;scenes.forEach((s,i)=>A[names[i]]=s);
   models.fleet=makeFleetDisplay(models,fleet);
   if(A.terrain_south_island){const ter=A.terrain_south_island;finishLandscape(ter);scene.add(ter);
-    ter.traverse(o=>{if(!o.isMesh)return;const lake=/lake/i.test(o.name)||/lake/i.test(o.parent&&o.parent.name||'');raster(o,lake?water:land);});shadeCoast(sea,G,land);}
+    ter.traverse(o=>{if(!o.isMesh)return;const lake=/lake/i.test(o.name)||/lake/i.test(o.parent&&o.parent.name||'');o.receiveShadow=true;o.castShadow=!lake;raster(o,lake?water:land);});shadeCoast(sea,G,land);}
   [['car','car'],['coach','coach'],['helicopter','heli'],['boat','boat'],['plane','plane']].forEach(([f,m])=>{
     const v=makeVehicle(A[f],fleet,m);v.visible=false;scene.add(v);vehicles[m]=v;
-    v.userData.wheels=[];v.traverse(o=>{if(/^Wheel_(LF|RF|LR|RR)$/.test(o.name))v.userData.wheels.push(o);if(o.name==='Rotor')v.userData.rotor=o;if(o.name==='TailRotor')v.userData.tail=o;});});
+    v.userData.wheels=[];v.traverse(o=>{if(/^Wheel_(LF|RF|LR|RR)$/.test(o.name))v.userData.wheels.push(o);if(o.name==='Rotor')v.userData.rotor=o;if(o.name==='TailRotor')v.userData.tail=o;if(o.isMesh)o.castShadow=true;});});
   gPlane=makeVehicle(A.plane,fleet,'plane');
   gPlane.visible=false;gScene.add(gPlane);
   if(riverLines.length)addShotoverRiver(riverLines,scene,P,terrainSurface);
-  landmarkSites=placeTourLandmarks(fit,A,scene,P,terrainSurface,lakeSurface,H,fleet.mapUnitsPerMetre,fullDrive,false);
+  landmarkSites=placeTourLandmarks(fit,A,scene,P,terrainSurface,lakeSurface,H,fleet.mapUnitsPerMetre,fullDrive,true);
   buildTimeline();
   routeLegs=legs.slice();
   if(!fullDrive){
     const chapters=buildItinerary(routeLegs,landmarkSites,P,terrainSurface,lakeSurface);
     legs.splice(0,legs.length,...chapters);TOTAL=legs.at(-1).start+legs.at(-1).dur;
-    parkedCar=makeVehicle(A.car,fleet,'car');parkedCar.name='Visitor SUV';parkedCar.visible=false;scene.add(parkedCar);
+    parkedCar=makeVehicle(A.car,fleet,'car');parkedCar.name='Visitor SUV';parkedCar.visible=false;parkedCar.traverse(o=>{if(o.isMesh)o.castShadow=true;});scene.add(parkedCar);
     for(const button of daysEl.querySelectorAll('button')){
       const day=Number(button.dataset.day),stops=legs.filter(l=>l.day===day&&l.title);
       button.querySelector('.modes').textContent=stops.map(l=>l.title).join(' · ');
