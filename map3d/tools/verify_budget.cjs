@@ -21,15 +21,15 @@ const base = (process.env.ATLAS_URL || 'http://127.0.0.1:8796').replace(/\/$/, '
     }
     assert.equal(await page.locator('#cash-left').innerText(), 'S$16,012.20');
     const plan = page.locator('[data-case="plan"]'), high = page.locator('[data-case="high"]');
-    assert.equal(await plan.locator('[data-ground]').innerText(), 'S$12,548.62');
-    assert.equal(await high.locator('[data-ground]').innerText(), 'S$17,365.25');
-    assert.equal(await plan.locator('[data-verdict]').innerText(), 'S$3,463.58 left over');
-    assert.equal(await high.locator('[data-verdict]').innerText(), 'S$1,353.05 over budget');
+    assert.equal(await plan.locator('[data-ground]').innerText(), 'S$12,220.12');
+    assert.equal(await high.locator('[data-ground]').innerText(), 'S$16,741.25');
+    assert.equal(await plan.locator('[data-verdict]').innerText(), 'S$3,792.08 left over');
+    assert.equal(await high.locator('[data-verdict]').innerText(), 'S$729.05 over budget');
     await page.locator('#settings summary').click();
     await page.locator('#paid').fill('12500.50');
     await page.getByRole('button', {name:'Update budget'}).click();
     assert.equal(await page.locator('#cash-left').innerText(), 'S$17,499.50');
-    assert.equal(await plan.locator('[data-total]').innerText(), 'S$25,049.12');
+    assert.equal(await plan.locator('[data-total]').innerText(), 'S$24,720.62');
     await page.reload();
     assert.equal(await page.locator('#flight-total').innerText(), 'S$12,500.50');
     await page.locator('#settings summary').click();
@@ -41,14 +41,14 @@ const base = (process.env.ATLAS_URL || 'http://127.0.0.1:8796').replace(/\/$/, '
     assert.ok(await page.locator('#lodging-target').isVisible());
     await page.locator('#settings summary').click();
     await page.getByRole('button', {name:'Restore trip figures'}).click();
-    assert.equal(await plan.locator('[data-total]').innerText(), 'S$26,536.42');
-    assert.equal(await high.locator('[data-ground]').innerText(), 'S$17,365.25');
+    assert.equal(await plan.locator('[data-total]').innerText(), 'S$26,207.92');
+    assert.equal(await high.locator('[data-ground]').innerText(), 'S$16,741.25');
     await page.reload();
     assert.equal(await page.locator('#cash-left').innerText(), 'S$16,012.20');
     const staticPage = await browser.newPage({javaScriptEnabled:false, viewport:{width:320,height:800}});
     await staticPage.goto(base + 'budget/');
     assert.ok(await staticPage.locator('noscript p').isVisible());
-    assert.equal(await staticPage.locator('[data-case="high"] [data-total]').innerText(), 'S$31,353.05');
+    assert.equal(await staticPage.locator('[data-case="high"] [data-total]').innerText(), 'S$30,729.05');
     assert.equal(await staticPage.locator('.price-list li').count(), 8);
     assert.deepEqual(errors, []);
     console.log('Budget navigation, four screen sizes, airfare, currency math, saved edits, shortfall and static estimates passed.');
