@@ -12,7 +12,7 @@ The route and hotel shortlist date from November 2026. Room rules, halal places,
 >
 > Addresses, hours and links for all 36 places are in the [halal food guide](https://seaboiii.github.io/our_honeymoon/food/).
 
-> **Stays:** every stay from Tekapo to Franz Josef has a kitchen or kitchenette, because halal dining is rare outside Christchurch and Queenstown. Only Aoraki Court and Edgewater list a hob for the exact room below. Villa del Lago is described as having full kitchens. Ask it and the others to confirm before you book. Prices are **planning estimates in NZ$ per night**, not quotes.
+> **Stays:** every stay from Tekapo to Franz Josef has a kitchen or kitchenette, because halal dining is rare outside Christchurch and Queenstown. Only Aoraki Court and Edgewater list a hob for the exact room below. Villa del Lago is described as having full kitchens. Ask it and the others to confirm. **Villa del Lago, Sudima Christchurch City and the Novotel are booked** (2 January 2027). Other prices are **planning estimates in NZ$ per night**, not quotes.
 
 ## Route at a glance
 
@@ -121,9 +121,11 @@ Christchurch (1) → Lake Tekapo (1) → Aoraki/Mt Cook (1) → Wānaka (1) → 
   - 🟢 **Taco's Land**, 65 Shotover St or the lakefront. Birria tacos, about NZ$30 for three. The menu had a "Halal" badge in December 2026. The cart moves, so check its Instagram.
   - 🟢 **Queenstown Turkish Kebabs**, 34E Shotover St, open until about 21:35.
   - 🟢 **Boliwood**, 62 Shotover St. Serves alcohol.
-- **Where we stay:** **Villa del Lago, One Bedroom Corner Suite**, 3 nights, ~$450–650 a night.
-  - Floor-to-ceiling lake views, a full kitchen and laundry. Listings say the fireplaces are out of order until mid-2027, so don't count on one.
-  - *Splurge:* **Azur Lodge** private villa, ~$1,500–2,400, with a bath in the bay window. Or **Eichardt's Earl St apartment**, ~$2,000–3,200, which has a kitchen.
+- **Where we stay:** **Villa del Lago, Suite**, 3 nights, **booked** at $546 a night.
+  - 70 m², with a king bed, a full kitchen and laundry. The booking only says "Suite", so ask which one it is and for a lake view.
+  - Check-in is from 15:00. There is no reception: the entry code comes by email.
+  - Free to cancel before 1 August 2027.
+  - Listings say the fireplaces are out of order until mid-2027, so don't count on one.
 
 ### Day 8 · Wed 1 Sep — Snow day and Onsen
 - **Things to do:**
@@ -177,9 +179,12 @@ Christchurch (1) → Lake Tekapo (1) → Aoraki/Mt Cook (1) → Wānaka (1) → 
   - Fill up in Hokitika, because you can't count on fuel at Arthur's Pass.
   - Be over **Arthur's Pass** by 15:00, with a stop at **Castle Hill** if there's time. Sunset is about 18:05.
 - **Food options:** 🍳 pack lunch. ✅ **Chicking Colombo**, 303 Colombo St, open until 23:00 on Sundays. 🟢 **AFG**, 316 Lincoln Rd, has no fixed hours, so treat it as a bonus.
-- **Where we stay:** **Hotel Montreal, Junior Suite**, ~$320–480.
-  - A boutique city finish with a balcony and kitchenette.
-  - *Splurge:* The George Park Suite, ~$650–950. It has a published Romance Package; ask for an alcohol-free version.
+- **Where we stay:** **Sudima Christchurch City, Premium Twin**, **booked** at $177.
+  - In the city centre, with a 24-hour desk, a kitchenette with an induction hob, and free laundry. Ask the desk for pots and pans.
+  - The room has two double beds, so ask about changing to a king.
+  - Valet parking is $30 a day if there is space. Otherwise use the Wilson car park on Durham St, 5 minutes' walk away.
+  - We found no halal certificate, and the restaurant serves pork and alcohol, so eat out as planned.
+  - Free to cancel until 6 August 2027.
 
 ### Day 13 · Mon 6 Sep — Akaroa
 - **Things to do:**
@@ -190,8 +195,7 @@ Christchurch (1) → Lake Tekapo (1) → Aoraki/Mt Cook (1) → Wānaka (1) → 
   - 🔵 **Authentic Turkish Doner Kebabs**, Spitfire Square, daily 10:00–22:00. A short walk from the hotel.
   - 🔵 **Dubba Dubba**, 11B Waimairi Rd, is the backup if you still have the car.
   - Cactus Mexican is closed on Mondays.
-- **Where we stay:** **Novotel Christchurch Airport, Superior King**, ~$250–360.
-  - *Upgrade:* the King Suite, ~$400–580.
+- **Where we stay:** **Novotel Christchurch Airport, Superior King**, **booked** at $141.
 
 ### Day 14 · Tue 7 Sep — Fly home
 - **Things to do:** be at the airport by 07:50 for **SQ298 at 10:50**. You land in Singapore at 17:40.
@@ -209,16 +213,16 @@ Christchurch (1) → Lake Tekapo (1) → Aoraki/Mt Cook (1) → Wānaka (1) → 
 | 3 | 27 Aug | Aoraki Court, Executive Spa Studio | Kitchenette with hob | 350–450 |
 | 4 | 28 Aug | Edgewater, Premium 1-Bed Suite, Wānaka | Full | 700 |
 | 5–6 | 29–30 Aug | Radfords on the Lake, Te Anau | Kitchenette, confirm the hob | 320–460 |
-| 7–9 | 31 Aug–2 Sep | Villa del Lago, Corner Suite, Queenstown | Full | 450–650 |
+| 7–9 | 31 Aug–2 Sep | Villa del Lago, Suite, Queenstown (booked) | Full | 546 |
 | 10–11 | 3–4 Sep | Rainforest Retreat, Spa Tree House, Franz Josef | Kitchenette, confirm the hob | 600–900 |
-| 12 | 5 Sep | Hotel Montreal, Junior Suite, Christchurch | Kitchenette, no hob listed | 320–480 |
-| 13 | 6 Sep | Novotel Christchurch Airport | None | 250–360 |
-| | | **Total for 13 nights (estimate)** | | **~5,310–7,400** |
+| 12 | 5 Sep | Sudima Christchurch City (booked) | Kitchenette with hob | 177 |
+| 13 | 6 Sep | Novotel Christchurch Airport (booked) | None | 141 |
+| | | **Total for 13 nights (estimate)** | | **~5,345–6,565** |
 
-**Budget:** allow up to **NZ$8,100** for refundable rates and price movement. That covers accommodation only.
+**Budget:** allow up to **NZ$7,300** for refundable rates and price movement. That covers accommodation only.
 
 ## Book in this order
-1. The scarce rooms: **Aoraki Court Spa Studio**, the **Rainforest Spa Tree House** and the **Queenstown lake-view suite**.
+1. The scarce rooms: **Aoraki Court Spa Studio** and the **Rainforest Spa Tree House**.
 2. The **heli-hike** (first departure on 4 Sep), the **Milford coach and cruise**, and the **Dark Sky** tour.
 3. The **Onsen** sunset slot (check from March 2027), then the ski lesson package.
 4. Everything else. Leave Akaroa until last.
@@ -268,7 +272,7 @@ Aim for **free cancellation up to 48–72 h before arrival**. Radfords is strict
 - [ ] **Recheck** halal status, opening hours and roads in August 2027.
 
 ## Not yet verified
-- Final hotel prices. We couldn't see Villa del Lago's price or cancellation terms at all.
+- Final prices for the hotels still to book, and whether our Villa del Lago suite faces the lake.
 - Whether the suites at Argyle, Peppers, Radfords and Rainforest Retreat have a hob, and whether any hotel offers halal meals or prayer mats.
 - No halal certificate was seen first-hand for any restaurant.
 - Coronet Peak's 2027 lesson and ski bus times.
